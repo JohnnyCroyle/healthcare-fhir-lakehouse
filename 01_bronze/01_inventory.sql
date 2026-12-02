@@ -1,0 +1,1 @@
+SELECT e.resource.resourceType AS ResourceType, COUNT(*) AS RecordCount FROM read_files('/Volumes/workspace/bronze/fhir_raw/synthea_sample_data_fhir_latest/', format => 'json', multiLine => true) LATERAL VIEW EXPLODE(entry) AS e GROUP BY 1 ORDER BY 2 DESC;
