@@ -40,6 +40,14 @@ SELECT
             '$.diagnosisReference.reference'
         ),
         '^urn:uuid:', ''
-    ) AS ConditionID
+    ) AS ConditionID,
+
+    CURRENT_TIMESTAMP() AS ETLCreatedDateTime,
+    CURRENT_USER() AS ETLCreatedBy,
+    CAST(NULL AS TIMESTAMP) AS ETLUpdatedDateTime,
+    CAST(NULL AS STRING) AS ETLUpdatedBy,
+    SHA2(DiagnosisJson, 256) AS ETLRecordHash,
+    FALSE AS ETLIsDeleted
+
 
 FROM ClaimDiagnoses;

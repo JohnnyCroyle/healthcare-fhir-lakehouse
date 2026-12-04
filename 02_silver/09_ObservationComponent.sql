@@ -49,7 +49,14 @@ SELECT
 
     GET_JSON_OBJECT(
         TO_JSON(c), '$.valueCodeableConcept.coding[0].display'
-    ) AS CodedValueDescription
+    ) AS CodedValueDescription,
+
+    CURRENT_TIMESTAMP() AS ETLCreatedDateTime,
+    CURRENT_USER() AS ETLCreatedBy,
+    CAST(NULL AS TIMESTAMP) AS ETLUpdatedDateTime,
+    CAST(NULL AS STRING) AS ETLUpdatedBy,
+    SHA2(TO_JSON(c), 256) AS ETLRecordHash,
+    FALSE AS ETLIsDeleted    
 
 FROM Observations
 LATERAL VIEW POSEXPLODE(r.component) AS pos, c;

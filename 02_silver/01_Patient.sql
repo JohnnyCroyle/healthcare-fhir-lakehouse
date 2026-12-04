@@ -102,6 +102,13 @@ SELECT
             p.address,
             '$[0].extension[0].extension[1].valueDecimal'
         ) AS DOUBLE
-    ) AS Longitude
+    ) AS Longitude,
+
+    CURRENT_TIMESTAMP() AS ETLCreatedDateTime,
+    CURRENT_USER() AS ETLCreatedBy,
+    CAST(NULL AS TIMESTAMP) AS ETLUpdatedDateTime,
+    CAST(NULL AS STRING) AS ETLUpdatedBy,
+    SHA2(TO_JSON(p), 256) AS ETLRecordHash,
+    FALSE AS ETLIsDeleted
 
 FROM Patients;

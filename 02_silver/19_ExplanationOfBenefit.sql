@@ -1,4 +1,5 @@
 -- Recovered successful query history; statement ID: 11cf9835-e887-4c73-ada8-e3d261b2b850
+
 CREATE OR REPLACE TABLE workspace.silver.ExplanationOfBenefit
 USING DELTA
 AS
@@ -113,6 +114,13 @@ SELECT
     TRY_CAST(
         GET_JSON_OBJECT(RawJson, '$.payment.date')
         AS DATE
-    ) AS PaymentDate
+    ) AS PaymentDate,
+
+    CURRENT_TIMESTAMP() AS ETLCreatedDateTime,
+    CURRENT_USER() AS ETLCreatedBy,
+    CAST(NULL AS TIMESTAMP) AS ETLUpdatedDateTime,
+    CAST(NULL AS STRING) AS ETLUpdatedBy,
+    SHA2(RawJson, 256) AS ETLRecordHash,
+    FALSE AS ETLIsDeleted
 
 FROM EOB;

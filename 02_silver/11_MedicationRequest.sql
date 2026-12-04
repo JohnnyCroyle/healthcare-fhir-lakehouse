@@ -106,7 +106,14 @@ SELECT
 
     Dosage.timing.repeat.frequency AS Frequency,
     Dosage.timing.repeat.period AS Period,
-    Dosage.timing.repeat.periodUnit AS PeriodUnit
+    Dosage.timing.repeat.periodUnit AS PeriodUnit,
+
+    CURRENT_TIMESTAMP() AS ETLCreatedDateTime,
+    CURRENT_USER() AS ETLCreatedBy,
+    CAST(NULL AS TIMESTAMP) AS ETLUpdatedDateTime,
+    CAST(NULL AS STRING) AS ETLUpdatedBy,
+    SHA2(TO_JSON(r), 256) AS ETLRecordHash,
+    FALSE AS ETLIsDeleted      
 
 FROM MedicationDetails d
 LEFT JOIN workspace.silver.Medication m

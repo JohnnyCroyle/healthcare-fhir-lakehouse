@@ -34,6 +34,13 @@ SELECT
     TRY_ELEMENT_AT(
         FILTER(r.telecom, x -> x.system = 'phone'),
         1
-    ).value AS Phone
+    ).value AS Phone,
+
+    CURRENT_TIMESTAMP() AS ETLCreatedDateTime,
+    CURRENT_USER() AS ETLCreatedBy,
+    CAST(NULL AS TIMESTAMP) AS ETLUpdatedDateTime,
+    CAST(NULL AS STRING) AS ETLUpdatedBy,
+    SHA2(TO_JSON(r), 256) AS ETLRecordHash,
+    FALSE AS ETLIsDeleted    
 
 FROM Organizations;

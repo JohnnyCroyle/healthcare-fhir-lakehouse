@@ -40,6 +40,13 @@ SELECT
             '$.procedureReference.reference'
         ),
         '^urn:uuid:', ''
-    ) AS ProcedureID
+    ) AS ProcedureID,
+
+    CURRENT_TIMESTAMP() AS ETLCreatedDateTime,
+    CURRENT_USER() AS ETLCreatedBy,
+    CAST(NULL AS TIMESTAMP) AS ETLUpdatedDateTime,
+    CAST(NULL AS STRING) AS ETLUpdatedBy,
+    SHA2(procedurejson, 256) AS ETLRecordHash,
+    FALSE AS ETLIsDeleted       
 
 FROM ClaimProcedures;

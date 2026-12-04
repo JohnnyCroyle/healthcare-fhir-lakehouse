@@ -43,6 +43,13 @@ SELECT
     ).value AS Phone,
 
     TRY_CAST(r.position.latitude AS DOUBLE) AS Latitude,
-    TRY_CAST(r.position.longitude AS DOUBLE) AS Longitude
+    TRY_CAST(r.position.longitude AS DOUBLE) AS Longitude,
+
+    CURRENT_TIMESTAMP() AS ETLCreatedDateTime,
+    CURRENT_USER() AS ETLCreatedBy,
+    CAST(NULL AS TIMESTAMP) AS ETLUpdatedDateTime,
+    CAST(NULL AS STRING) AS ETLUpdatedBy,
+    SHA2(TO_JSON(r), 256) AS ETLRecordHash,
+    FALSE AS ETLIsDeleted    
 
 FROM Locations;

@@ -1,4 +1,9 @@
--- Recovered successful query history; statement ID: a3236eaf-0987-48ab-b3eb-c5910902d0e0
+-- ============================================================
+-- Silver Layer: Claim
+-- Grain: One record per ClaimID
+-- Source: FHIR R4 Claim Resource
+-- ============================================================
+
 CREATE OR REPLACE TABLE workspace.silver.Claim
 USING DELTA
 AS
@@ -87,6 +92,18 @@ SELECT
 
     GET_JSON_OBJECT(
         r.total, '$.currency'
-    ) AS Currency
+    ) AS Currency,
+
+    REGEXP_REPLACE(
+        GET_JSON_OBJECT(RawJson, '$.prescription.reference'),
+        '^urn:uuid:', ''
+    ) AS MedicationRequestID,
+
+    CURRENT_TIMESTAMP() AS ETLCreatedDateTime,
+    CURRENT_USER() AS ETLCreatedBy,
+    CAST(NULL AS TIMESTAMP) AS ETLUpdatedDateTime,
+    CAST(NULL AS STRING) AS ETLUpdatedBy,
+    SHA2(TO_JSON(r), 256) AS ETLRecordHash,
+    FALSE AS ETLIsDeleted      
 
 FROM Claims;
